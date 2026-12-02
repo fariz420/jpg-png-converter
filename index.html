@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelFlip — PNG ⇄ JPG Converter</title>
+  <meta name="description" content="Convert PNG to JPG and JPG to PNG instantly in your browser. Batch conversion, quality control, no uploads, no servers." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M20 26h20l-4-4m8 16H24l4 4' stroke='%230b0f17' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+  <div class="orb orb-c" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="PixelFlip home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="34" height="34">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#8b5cf6" />
+              <stop offset="1" stop-color="#22d3ee" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="16" fill="url(#logoGrad)" />
+          <path d="M20 26h20l-4-4m8 16H24l4 4" stroke="#0b0f17" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        </svg>
+      </span>
+      <span class="brand-name">Pixel<span>Flip</span></span>
+    </a>
+    <div class="privacy-pill">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="4" y="10" width="16" height="11" rx="2.5" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </svg>
+      <span>Files never leave your device</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow"><span class="dot"></span> PNG ⇄ JPG converter</p>
+      <h1>Convert images<br /><span class="grad">without the upload.</span></h1>
+      <p class="sub">Drop your PNGs or JPGs below. Everything is processed right here in your browser — no servers, no sign-ups, no waiting.</p>
+    </section>
+
+    <section class="panel" aria-label="Image converter">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop images here, or press Enter to browse files">
+        <div class="dz-glow" aria-hidden="true"></div>
+        <div class="dz-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 16V4" />
+            <path d="m7 9 5-5 5 5" />
+            <path d="M20 15v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3" />
+          </svg>
+        </div>
+        <p class="dz-title">Drop images here</p>
+        <p class="dz-sub">or <span class="link">browse files</span> <span class="sep">·</span> paste with <kbd>Ctrl</kbd>+<kbd>V</kbd></p>
+        <p class="dz-formats">PNG <span class="arrow">→</span> JPG &nbsp;·&nbsp; JPG <span class="arrow">→</span> PNG &nbsp;·&nbsp; multiple files welcome</p>
+        <input type="file" id="fileInput" accept="image/png,image/jpeg,.png,.jpg,.jpeg" multiple hidden />
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <div class="control-head">
+            <label for="quality">JPG quality</label>
+            <output id="qualityOut" for="quality">92%</output>
+          </div>
+          <input type="range" id="quality" min="40" max="100" step="1" value="92" />
+          <p class="hint">Higher is sharper but bigger. Applies to PNG → JPG.</p>
+        </div>
+
+        <div class="control">
+          <div class="control-head">
+            <span id="bgLabel">JPG background</span>
+            <span class="bg-note">for transparency</span>
+          </div>
+          <div class="swatches" id="swatches" role="group" aria-labelledby="bgLabel">
+            <button type="button" class="swatch is-active" data-color="#ffffff" style="--sw:#ffffff" aria-label="White background" aria-pressed="true"></button>
+            <button type="button" class="swatch" data-color="#000000" style="--sw:#000000" aria-label="Black background" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#f1f5f9" style="--sw:#f1f5f9" aria-label="Light gray background" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#8b5cf6" style="--sw:#8b5cf6" aria-label="Purple background" aria-pressed="false"></button>
+            <label class="swatch custom" aria-label="Custom background color">
+              <input type="color" id="bgColor" value="#ffffff" />
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m2 22 1-1h3l9-9" />
+                <path d="M3 21v-3l9-9" />
+                <path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z" />
+              </svg>
+            </label>
+          </div>
+          <p class="hint">Fills transparent areas when saving as JPG.</p>
+        </div>
+      </div>
+
+      <div class="results-head" id="resultsHead" hidden>
+        <div class="results-title">
+          <h2>Results</h2>
+          <span class="badge" id="countBadge">0 files</span>
+        </div>
+        <div class="results-actions">
+          <button type="button" class="btn ghost" id="clearBtn">Clear all</button>
+          <button type="button" class="btn primary" id="zipBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="m7 10 5 5 5-5" />
+              <path d="M12 15V3" />
+            </svg>
+            Download all .zip
+          </button>
+        </div>
+      </div>
+
+      <ul class="results" id="results" aria-live="polite"></ul>
+
+      <div class="empty" id="empty">
+        <div class="empty-chips">
+          <span class="chip"><span class="chip-dot green"></span> Private by design</span>
+          <span class="chip"><span class="chip-dot blue"></span> Batch friendly</span>
+          <span class="chip"><span class="chip-dot purple"></span> Works offline</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Features">
+      <article class="feature">
+        <div class="feature-icon purple" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+        <h3>100% local</h3>
+        <p>Your images are decoded and converted inside your browser. Nothing is uploaded, stored, or tracked.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon blue" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.6" />
+            <rect x="14" y="3" width="7" height="7" rx="1.6" />
+            <rect x="3" y="14" width="7" height="7" rx="1.6" />
+            <rect x="14" y="14" width="7" height="7" rx="1.6" />
+          </svg>
+        </div>
+        <h3>Batch converting</h3>
+        <p>Drop a whole folder. Mixed PNGs and JPGs are detected automatically and each converts the right way.</p>
+      </article>
+      <article class="feature">
+        <div class="feature-icon cyan" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3" />
+            <path d="M1 14h6M9 8h6M17 16h6" />
+          </svg>
+        </div>
+        <h3>Quality control</h3>
+        <p>Tune JPG compression and choose a background for transparency. Changes re-render live, from the original.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>PixelFlip — PNG ⇄ JPG, converted on your machine.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
